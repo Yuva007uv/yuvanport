@@ -1,0 +1,151 @@
+.certificates-marquee {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+  gap: 24px;
+  padding: 20px 0;
+  /* Add fading edges effect */
+  mask-image: linear-gradient(
+    to right,
+    rgba(0,0,0,0) 0%,
+    rgba(0,0,0,1) 5%,
+    rgba(0,0,0,1) 95%,
+    rgba(0,0,0,0) 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0,0,0,0) 0%,
+    rgba(0,0,0,1) 5%,
+    rgba(0,0,0,1) 95%,
+    rgba(0,0,0,0) 100%
+  );
+}
+
+.certificates-marquee__track {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 24px;
+  min-width: 100%;
+  animation: scroll-marquee 40s linear infinite;
+  will-change: transform;
+}
+
+@keyframes scroll-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(calc(-100% - 24px), 0, 0);
+  }
+}
+
+.certificates-marquee__track img {
+  height: 260px;
+  width: 360px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+  background-color: #ffffff;
+  pointer-events: auto; /* Enable clicks */
+  cursor: pointer;
+  transform: translateZ(0); /* Force hardware accel */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.clickable-cert:hover {
+  transform: scale(1.02);
+  box-shadow: var(--shadow-xl);
+  z-index: 10;
+}
+
+/* Hover pause */
+.certificates-marquee:hover .certificates-marquee__track {
+  animation-play-state: paused;
+}
+
+/* Modal Overlay */
+.certificate-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  cursor: zoom-out;
+  animation: fadeIn 0.2s ease-out forwards;
+}
+
+.certificate-modal-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  /* Add elegant entrance animation */
+  animation: scaleUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.certificate-modal-image {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: white;
+  cursor: default;
+}
+
+.certificate-modal-close {
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  background: white;
+  color: black;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s;
+}
+
+.certificate-modal-close:hover {
+  transform: scale(1.1);
+  background-color: #f0f0f0;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleUp {
+  from { opacity: 0; transform: scale(0.95) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@media (max-width: 768px) {
+  .certificate-modal-overlay {
+    padding: 20px;
+  }
+  .certificate-modal-close {
+    top: -40px;
+    right: 0;
+  }
+}
