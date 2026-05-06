@@ -4,13 +4,28 @@ import RotatingText from './RotatingText'
 import ScrollFloat from './ScrollFloat'
 import BlurText from './BlurText'
 import TextType from './TextType'
-import StaggeredMenu from './StaggeredMenu'
+import ActiveMenu from './ActiveMenu'
+import ProjectSection from './ProjectSection'
 import CardSwap, { Card } from './CardSwap'
 import './CertificatesMarquee.css'
-import { SiReact, SiPython, SiMysql, SiScikitlearn, SiStreamlit, SiGmail } from 'react-icons/si'
-import { FaChartBar, FaInstagram, FaLinkedin, FaGithub, FaFileExcel, FaSchool, FaGraduationCap, FaBriefcase, FaBook, FaFire } from 'react-icons/fa'
+import './Hero.css'
+import './CinematicPanel.css'
+import AIChatAssistant from './AIChatAssistant'
+import { SiReact, SiPython, SiMysql, SiScikitlearn, SiStreamlit, SiGmail, SiMongodb } from 'react-icons/si'
+import { FaChartBar, FaInstagram, FaLinkedin, FaGithub, FaFileExcel, FaSchool, FaGraduationCap, FaBriefcase, FaBook, FaFire, FaPhoneAlt, FaChartPie } from 'react-icons/fa'
 import { TbMathFunction, TbRobot } from 'react-icons/tb'
+import { useGSAP } from '@gsap/react'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import CustomCursor from './CustomCursor'
+import Lenis from 'lenis'
+import CountUp from './CountUp'
+import Particles from './Particles'
+import GridScan from './GridScan'
+import CertificatesGallery from './CertificatesGallery'
+
+gsap.registerPlugin(ScrollTrigger)
+
 
 // ─────────────────────────────────────────────
 // STABLE CONFIGURATION ARRAYS (Prevents infinite render loops)
@@ -27,9 +42,9 @@ const MENU_ITEMS = [
 ]
 
 const MENU_SOCIALS = [
-  { label: 'Instagram', link: 'https://instagram.com/_yuva_uv_' },
-  { label: 'GitHub', link: 'https://github.com/yuvaraj2005uv' },
-  { label: 'LinkedIn', link: 'https://linkedin.com/in/yuvaraje2005' },
+  { label: 'Instagram', link: 'https://instagram.com/swag_u1_' },
+  { label: 'GitHub', link: 'https://github.com/myuvan1704' },
+  { label: 'LinkedIn', link: 'https://www.linkedin.com/in/yuvanshankar-m-41b7a62bb' },
 ]
 
 const MENU_COLORS = ['#e9e9e9', '#d9d9d9']
@@ -58,108 +73,30 @@ function useFadeIn() {
 // Removed old Navbar
 
 // ─────────────────────────────────────────────
-// INTRO SECTION — BlurText "WELCOME TO MY PORTFOLIO!"
+// HERO SECTION (Merged Intro & Hero)
 // ─────────────────────────────────────────────
-function IntroSection() {
+function HeroSection() {
   return (
-    <section className="intro-section" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-      
-      <div style={{ 
-        display: 'flex', 
-        alignItems: 'center', 
-        justifyContent: 'center', 
-        gap: '24px', 
-        flexWrap: 'wrap-reverse',
-        maxWidth: '1200px',
-        width: '100%',
-        padding: '0 24px'
-      }}>
-        <div style={{ display: 'flex', flexDirection: 'column', flex: '1 1 auto', minWidth: '300px' }}>
-          <div className="intro-eyebrow" style={{ textAlign: 'left', marginBottom: '16px' }}>✦ Data Analyst & AI Engineer ✦</div>
-          <div style={{ fontSize: 'clamp(2.5rem, 5vw, 6rem)', letterSpacing: '-1px', textTransform: 'none', marginBottom: '8px', textAlign: 'left' }}>
-        <BlurText
-          text="WELCOME TO MY PORTFOLIO!"
-          delay={200}
-          animateBy="words"
-          direction="top"
-          className="hero-name text-white"
-          />
-          </div>
-        </div>
-
-        <div style={{ flex: '0 0 auto', display: 'flex', justifyContent: 'center', marginBottom: '24px' }}>
-          <img 
-            src="/profile_pic.jpg" 
-            alt="Yuvaraj" 
-            className="intro-profile-pic"
-            style={{ width: '220px', height: '220px', marginBottom: 0 }} 
+    <div className="hero-fullscreen" id="home">
+      <div className="hero-content-inner">
+        <h1 className="hero-massive-name glitch-text" data-text="YUVANSHANKAR M">
+          YUVANSHANKAR M
+        </h1>
+        <div className="hero-roles">
+          <TextType 
+            text={["DATA ANALYST", "PYTHON DEVELOPER", "SQL DEVELOPER", "ARTIST"]}
+            typingSpeed={60}
+            pauseDuration={1500}
+            loop={true}
+            showCursor
+            cursorCharacter="_"
           />
         </div>
-      </div>
-      
-      <p className="intro-sub" style={{ marginTop: '48px' }}>Scroll to explore ↓</p>
-    </section>
-  )
-}
-
-// ─────────────────────────────────────────────
-// HERO CARD (inside ScrollStack)
-// ─────────────────────────────────────────────
-function HeroCard() {
-  return (
-    <div className="stack-card-content hero-card-content">
-      <div className="hero-eyebrow">Data Analyst & AI Engineer</div>
-      <h1 className="hero-name" style={{ fontSize: 'clamp(3rem, 8vw, 8rem)', fontWeight: 700, letterSpacing: '-1px', textTransform: 'none', marginBottom: '24px' }}>
-        <TextType 
-          text={["Hello, I'm Yuvaraj"]}
-          typingSpeed={85}
-          pauseDuration={1500}
-          loop={false}
-          showCursor
-          cursorCharacter="_"
-          texts={["Hello, I'm Yuvaraj"]}
-          deletingSpeed={50}
-          variableSpeedEnabled={false}
-          variableSpeedMin={60}
-          variableSpeedMax={120}
-          cursorBlinkDuration={0.5}
-          startOnVisible={true}
-          initialDelay={500}
-        />
-      </h1>
-      <p className="hero-title" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', flexWrap: 'wrap' }}>
-        DATA ANALYTICS · AI + 
-        <RotatingText
-          texts={HERO_TEXTS}
-          mainClassName="px-2 sm:px-2 md:px-3 bg-accent-black text-white overflow-hidden py-0.5 sm:py-1 md:py-2 justify-center rounded-lg"
-          staggerFrom={"last"}
-          initial={{ y: "100%" }}
-          animate={{ y: 0 }}
-          exit={{ y: "-120%" }}
-          staggerDuration={0.025}
-          splitLevelClassName="overflow-hidden pb-0.5 sm:pb-1 md:pb-1"
-          transition={{ type: "spring", damping: 30, stiffness: 400 }}
-          rotationInterval={2000}
-        />
-        · BUSINESS INTELLIGENCE
-      </p>
-      <div className="hero-divider" />
-      <p className="hero-tagline">Where Data Becomes Intelligence.</p>
-      <p className="hero-description">
-        I don't just analyze data — I decode patterns and engineer intelligent systems.
-        Blending <em>AI</em>, <em>analytics</em>, and <em>strategy</em> to build smart, high-impact digital solutions.
-        Data speaks. I make it lead.
-      </p>
-      <div className="hero-actions">
-        <a href="#projects" className="btn-primary">View My Work</a>
-        <a href="#contact" className="btn-secondary">Let's Connect →</a>
-      </div>
-      <div className="card-stats-row">
-        <div className="card-stat"><span className="card-stat-num">2+</span><span className="card-stat-label">Projects</span></div>
-        <div className="card-stat-divider" />
-        <div className="card-stat"><span className="card-stat-num">AI</span><span className="card-stat-label">Focus Area</span></div>
-        <div className="card-stat-divider" />
-        <div className="card-stat"><span className="card-stat-num">∞</span><span className="card-stat-label">Curiosity</span></div>
+        <p className="hero-minimal-desc">Where Data Becomes Intelligence.</p>
+        <div className="scroll-indicator flicker">
+          <span>Scroll</span>
+          <div className="scroll-line"></div>
+        </div>
       </div>
     </div>
   )
@@ -185,7 +122,7 @@ function AboutCard() {
       <div className="stack-card-inner-grid" style={{ alignItems: 'center' }}>
         <div className="about-text-content" style={{ paddingRight: '20px' }}>
           <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', lineHeight: 1.9, marginBottom: '24px' }}>
-            Hei! I'm <strong>Yuvaraj E</strong>, a passionate Data Analyst and AI enthusiast pursuing my B.E. in Computer Science at Excel Institution.
+            Hei! I'm <strong>Yuvanshankar M</strong>, a Data analyst, Python developer, Sql developer, and Artist pursuing my education at Excel Institution.
           </p>
           <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', lineHeight: 1.9, marginBottom: '24px' }}>
             I specialize in transforming raw data into actionable intelligence. 
@@ -230,10 +167,10 @@ function SkillsCard() {
   const techSkills = [
     { icon: <SiPython size={40} color="#3776AB" />, name: 'Python' },
     { icon: <SiMysql size={40} color="#4479A1" />, name: 'SQL' },
+    { icon: <SiMongodb size={40} color="#47A248" />, name: 'MongoDB' },
     { icon: <FaFileExcel size={40} color="#217346" />, name: 'Excel' },
-    { icon: <TbMathFunction size={40} color="#8a53ff" />, name: 'Math & Stats' },
+    { icon: <FaChartPie size={40} color="#E97627" />, name: 'Tableau' },
     { icon: <FaChartBar size={40} color="#F2C811" />, name: 'Power BI' },
-    { icon: <TbRobot size={40} color="#e01e2c" />, name: 'AI + Prompt' },
   ]
   const strategicSkills = [
     { name: 'Problem Solving', desc: 'Breaking complex problems into elegant solutions' },
@@ -277,8 +214,8 @@ function SkillsCard() {
 
 function JourneyCard() {
   const items = [
-    { icon: <FaSchool size={20} color="#fff" />, date: '2016 – 2023', title: 'Bhagavan Higher Secondary School', subtitle: 'Foundation of education and early curiosity for technology', tag: 'Education' },
-    { icon: <FaGraduationCap size={20} color="#fff" />, date: '2023 – 2027', title: 'Excel Institution', subtitle: 'B.E. in Computer Science — Diving deep into algorithms, data structures, and intelligent systems', tag: 'Undergraduate' },
+    { icon: <FaSchool size={20} color="#fff" />, date: '2009 – 2023', title: 'Vailankanni Matric Higher Secondary School', subtitle: 'Foundation of education', tag: 'Education' },
+    { icon: <FaGraduationCap size={20} color="#fff" />, date: '2023 – 2027', title: 'Excel Institution', subtitle: 'Continuing education and diving deep into technology', tag: 'Undergraduate' },
   ]
   return (
     <div className="stack-card-content" id="journey">
@@ -494,7 +431,7 @@ function ContactCard() {
     
     // Simulate quiet email sending to Gmail
     setTimeout(() => {
-      console.log("Email silently sent to yuvauv2005@gmail.com:", message);
+      console.log("Email silently sent to myuva1704@gmail.com:", message);
       setStatus('success');
       setMessage('');
       setTimeout(() => setStatus('idle'), 4000);
@@ -502,10 +439,11 @@ function ContactCard() {
   };
 
   const contacts = [
-    { platform: 'Instagram', icon: <FaInstagram size={20} />, url: 'https://www.instagram.com/_yuva_uv_?igsh=MTI0cHpvZWZweGdhdA%3D%3D&utm_source=qr' },
-    { platform: 'Gmail', icon: <SiGmail size={20} />, url: 'mailto:yuvauv2005@gmail.com' },
-    { platform: 'LinkedIn', icon: <FaLinkedin size={20} />, url: 'https://www.linkedin.com/in/yuvraj11' },
-    { platform: 'GitHub', icon: <FaGithub size={20} />, url: 'https://github.com/Yuva007uv' },
+    { platform: 'Mobile', icon: <FaPhoneAlt size={20} />, url: 'tel:8122067703' },
+    { platform: 'Instagram', icon: <FaInstagram size={20} />, url: 'https://instagram.com/swag_u1_' },
+    { platform: 'Gmail', icon: <SiGmail size={20} />, url: 'mailto:myuva1704@gmail.com' },
+    { platform: 'LinkedIn', icon: <FaLinkedin size={20} />, url: 'https://www.linkedin.com/in/yuvanshankar-m-41b7a62bb' },
+    { platform: 'GitHub', icon: <FaGithub size={20} />, url: 'https://github.com/myuvan1704' },
   ];
 
   return (
@@ -540,17 +478,18 @@ function ContactCard() {
 function Footer() {
   return (
     <footer className="footer">
-      <div className="footer-logo">YUVARAJ E</div>
-      <p className="footer-text">© 2025 · Data Analyst & AI Engineer · Built with passion <FaFire style={{ color: '#ff3333', marginLeft: '4px' }} /></p>
+      <div className="footer-logo">YUVANSHANKAR M</div>
+      <p className="footer-text">© 2025 · Data Analyst, Python Developer, SQL Developer, Artist · Built with passion <FaFire style={{ color: '#ff3333', marginLeft: '4px' }} /></p>
     </footer>
   )
 }
 
 // ─────────────────────────────────────────────
-// MAIN APP
+// MAIN APP COMPONENT
 // ─────────────────────────────────────────────
-export default function App() {
-  const pageRef = useFadeIn();
+function MainApp() {
+  const [activeSection, setActiveSection] = useState('home');
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [selectedCertificate, setSelectedCertificate] = useState(null);
 
   // Close modal when pressing Escape key
@@ -563,8 +502,16 @@ export default function App() {
   }, []);
 
   return (
-    <div ref={pageRef}>
+    <div className="main-app-container">
       <CustomCursor />
+      
+      {/* Active Theory Navigation Overlay */}
+      <ActiveMenu 
+        isOpen={isMenuOpen} 
+        toggleMenu={() => setIsMenuOpen(!isMenuOpen)} 
+        onNavigate={(id) => setActiveSection(id)} 
+      />
+
       {/* Lightbox Modal */}
       {selectedCertificate && (
         <div className="certificate-modal-overlay" onClick={() => setSelectedCertificate(null)}>
@@ -576,38 +523,132 @@ export default function App() {
       )}
 
       <div className="dot-grid-bg" />
-      <div className="app">
-        <StaggeredMenu
-          position="right"
-          items={MENU_ITEMS}
-          socialItems={MENU_SOCIALS}
-          displaySocials
-          displayItemNumbering={true}
-          menuButtonColor="#1a1a1a"
-          openMenuButtonColor="#111"
-          changeMenuColorOnOpen={true}
-          colors={MENU_COLORS}
-          accentColor="#5227FF"
-          isFixed={true}
+      <div className="particles-wrapper">
+        <Particles
+          particleColors={['#ff3333', '#111111', '#cccccc']}
+          particleCount={250}
+          particleSpread={10}
+          speed={0.1}
+          particleBaseSize={100}
+          moveParticlesOnHover={true}
+          alphaParticles={true}
+          disableRotation={false}
+          className="particles-canvas"
         />
-        <main>
-          {/* ── 1. ScrollFloat Intro ── */}
-          <IntroSection />
-
-          {/* ── 2. Standard Sections ── */}
-          <div className="portfolio-sections">
-            <section className="portfolio-section-card card-white"><HeroCard /></section>
-            <section id="about" className="portfolio-section-card card-light"><AboutCard /></section>
-            <section id="skills" className="portfolio-section-card card-white"><SkillsCard /></section>
-            <section id="journey" className="portfolio-section-card card-light"><JourneyCard /></section>
-            <section id="internship" className="portfolio-section-card card-white"><InternshipCard onCertificateClick={setSelectedCertificate} /></section>
-            <section id="projects" className="portfolio-section-card card-light"><ProjectsCard /></section>
-            <section id="certificates" className="portfolio-section-card card-white"><CertificatesCard onCertificateClick={setSelectedCertificate} /></section>
-            <section id="contact" className="portfolio-section-card card-black"><ContactCard /></section>
-          </div>
+      </div>
+      <div className="app full-screen-app">
+        <main className="active-theory-main">
+          <div className="section-container"><HeroSection /></div>
+          <div className="section-container"><AboutCard /></div>
+          <div className="section-container"><SkillsCard /></div>
+          <div className="section-container"><CertificatesGallery /></div>
+          <div className="section-container"><ContactCard /></div>
         </main>
-        <Footer />
       </div>
     </div>
   )
+}
+
+// ─────────────────────────────────────────────
+// PRELOADER & ROOT APP
+// ─────────────────────────────────────────────
+export default function App() {
+  const [isLoading, setIsLoading] = useState(true);
+  const [isPreloaderVisible, setIsPreloaderVisible] = useState(true);
+  const [isEntered, setIsEntered] = useState(false);
+  const [isIntroVisible, setIsIntroVisible] = useState(true);
+  const [isDoorsOpening, setIsDoorsOpening] = useState(false);
+
+  const handlePreloadEnd = () => {
+    setTimeout(() => {
+      setIsLoading(false); 
+      setTimeout(() => {
+        setIsPreloaderVisible(false); 
+      }, 800); 
+    }, 400); 
+  };
+
+  const handleEnterClick = () => {
+    setIsEntered(true);
+    setIsDoorsOpening(true);
+    setTimeout(() => {
+      setIsIntroVisible(false);
+    }, 1800); // Wait for the new complex door intro animation to finish
+  };
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.code === 'Space' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+        document.body.classList.toggle('easter-egg-active');
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  return (
+    <>
+      {isPreloaderVisible && (
+        <div className={`preloader-overlay ${!isLoading ? 'hidden' : ''}`}>
+          <div className="preloader-content">
+            <CountUp 
+              from={0} 
+              to={100} 
+              duration={2} 
+              onEnd={handlePreloadEnd} 
+              className="count-up-text" 
+            />
+            <span className="count-up-percent">%</span>
+          </div>
+        </div>
+      )}
+      
+      {/* ── INIT/INTRO SCREEN (after load, before enter) ── */}
+      {!isPreloaderVisible && isIntroVisible && (
+        <div className={`intro-screen-overlay ${isEntered ? 'entered' : ''}`} style={{ backgroundColor: 'transparent' }}>
+          
+          {/* Background scan goes away instantly on click to reveal doors behind */}
+          <div className={`gridscan-background ${isDoorsOpening ? 'scan-vanish' : ''}`}>
+            <GridScan
+              sensitivity={0.3}
+              lineThickness={1}
+              linesColor="#e0e0e0"
+              gridScale={0.15}
+              scanColor="#000000"
+              scanOpacity={0.8}
+              enablePost
+              bloomIntensity={0.2}
+              chromaticAberration={0.001}
+              noiseIntensity={0}
+              scanGlow={0.8}
+              lineJitter={0}
+            />
+          </div>
+          <div className={`enter-button-container ${isDoorsOpening ? 'fade-out-fast' : ''}`}>
+            {!isEntered && (
+              <button className="btn-enter" onClick={handleEnterClick}>
+                STEP IN <span className="btn-enter-arrow">→</span>
+              </button>
+            )}
+          </div>
+          
+          {/* Complex Split-Door Animation */}
+          <div className={`cyber-door door-top ${isDoorsOpening ? 'open-top' : ''}`}></div>
+          <div className={`cyber-door door-bottom ${isDoorsOpening ? 'open-bottom' : ''}`}></div>
+          
+        </div>
+      )}
+      
+      {/* ── MAIN APP CONTENT ── */}
+      <AIChatAssistant />
+      {/* We always render MainApp to allow images/fonts to preload, but might hide overflow */}
+      <div style={{ 
+        height: (isLoading || (!isEntered && isIntroVisible)) ? '100vh' : 'auto', 
+        overflow: (isLoading || (!isEntered && isIntroVisible)) ? 'hidden' : 'visible' 
+      }}>
+        <MainApp />
+      </div>
+    </>
+  );
 }

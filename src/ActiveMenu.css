@@ -1,0 +1,157 @@
+.active-menu-button {
+  position: fixed;
+  top: 40px;
+  right: 48px;
+  z-index: 9999;
+  width: 50px;
+  height: 50px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  mix-blend-mode: difference;
+}
+
+.active-menu-button span {
+  display: block;
+  width: 30px;
+  height: 2px;
+  background-color: #fff;
+  transition: all 0.4s cubic-bezier(0.8, 0, 0.2, 1);
+}
+
+.active-menu-button.open span:nth-child(1) {
+  transform: translateY(10px) rotate(45deg);
+}
+
+.active-menu-button.open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.active-menu-button.open span:nth-child(3) {
+  transform: translateY(-10px) rotate(-45deg);
+}
+
+.active-menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9998;
+  display: flex;
+  pointer-events: none;
+}
+
+.active-menu-overlay.open {
+  pointer-events: all;
+}
+
+.menu-panel {
+  width: 50%;
+  height: 100%;
+  background-color: #050505;
+  transition: transform 0.8s cubic-bezier(0.8, 0, 0.2, 1);
+}
+
+.menu-panel.left {
+  transform: translateY(-100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.menu-panel.right {
+  transform: translateY(100%);
+}
+
+.active-menu-overlay.open .menu-panel {
+  transform: translateY(0);
+}
+
+.menu-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease 0.4s;
+}
+
+.active-menu-overlay.open .menu-content {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.menu-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.menu-link {
+  font-family: var(--font-display, 'Inter', sans-serif);
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+  text-transform: uppercase;
+  text-decoration: none;
+  letter-spacing: -2px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.4s ease;
+}
+
+.menu-link::before {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: #fff;
+  -webkit-text-stroke: 0px;
+  width: 0;
+  overflow: hidden;
+  transition: width 0.4s cubic-bezier(0.8, 0, 0.2, 1);
+  white-space: nowrap;
+}
+
+.menu-link:hover {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.5);
+  transform: scale(1.05);
+}
+
+.menu-link:hover::before {
+  width: 100%;
+}
+
+.menu-socials {
+  position: absolute;
+  bottom: 60px;
+  display: flex;
+  gap: 32px;
+}
+
+.menu-social-link {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #666;
+  letter-spacing: 2px;
+  transition: color 0.3s ease;
+  text-decoration: none;
+}
+
+.menu-social-link:hover {
+  color: #fff;
+}

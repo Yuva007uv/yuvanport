@@ -1,0 +1,83 @@
+.hero-fullscreen {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.hero-content-inner {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.hero-massive-name {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(4rem, 12vw, 15rem);
+  font-weight: 900;
+  letter-spacing: -5px;
+  line-height: 0.85;
+  color: #fff;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.hero-roles {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: 4px;
+  color: #ff3333;
+  margin-top: 20px;
+  min-height: 40px;
+  text-transform: uppercase;
+}
+
+.hero-minimal-desc {
+  color: #888;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  margin-top: 30px;
+  font-weight: 400;
+  max-width: 400px;
+  opacity: 0.8;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.scroll-indicator span {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: #aaa;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, #ff3333, transparent);
+  animation: scroll-line-anim 2s infinite ease-in-out;
+}
+
+@keyframes scroll-line-anim {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  50.1% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}

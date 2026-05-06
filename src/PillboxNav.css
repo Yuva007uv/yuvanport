@@ -1,0 +1,128 @@
+.pillbox-nav {
+  position: fixed;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pillbox-nav.hidden {
+  transform: translate(-50%, -150%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pillbox-nav.visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+.pillbox-container {
+  display: flex;
+  align-items: center;
+  background: rgba(10, 10, 10, 0.85); /* Deep dark background */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 8px 12px;
+  border-radius: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.pillbox-divider {
+  width: 1px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.15);
+  margin: 0 8px;
+}
+
+.pillbox-link {
+  position: relative;
+  color: #fff;
+  text-decoration: none;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border-radius: 30px;
+  overflow: hidden;
+  transition: color 0.3s ease;
+  display: inline-flex;
+}
+
+.pillbox-link span {
+  position: relative;
+  z-index: 2;
+  transition: transform 0.3s cubic-bezier(1, 0, 0, 1);
+  display: block;
+}
+
+.pillbox-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff;
+  border-radius: 30px;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.3s cubic-bezier(1, 0, 0, 1);
+  z-index: 0;
+}
+
+.pillbox-link::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) translateY(15px);
+  color: #000;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: transform 0.3s cubic-bezier(1, 0, 0, 1), opacity 0.3s ease;
+  z-index: 2;
+}
+
+.pillbox-link:hover span {
+  transform: translateY(-15px);
+  opacity: 0;
+}
+
+.pillbox-link:hover::before {
+  transform: scaleY(1);
+}
+
+.pillbox-link:hover::after {
+  transform: translate(-50%, -50%) translateY(0);
+  opacity: 1;
+}
+
+/* Minimal responsive adjustments */
+@media (max-width: 768px) {
+  .pillbox-nav {
+    top: auto;
+    bottom: 30px; /* Moves to bottom on mobile for better reach */
+    transform: translateX(-50%);
+  }
+  
+  .pillbox-nav.hidden {
+    transform: translate(-50%, 150%);
+  }
+  
+  .pillbox-nav.visible {
+    transform: translate(-50%, 0);
+  }
+  
+  .pillbox-link {
+    padding: 10px 20px;
+    font-size: 0.8rem;
+  }
+}
